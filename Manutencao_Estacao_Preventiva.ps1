@@ -27,17 +27,23 @@ if (-not $isAdmin) {
     exit 1
 }
 
-# 2. Inicia a gravação do log na pasta Documentos (compatível com redirecionamento OneDrive)
-$docsPath = [Environment]::GetFolderPath('MyDocuments')
-if (-not (Test-Path -Path $docsPath)) {
-    $docsPath = $env:TEMP
-}
-$logFile = Join-Path -Path $docsPath -ChildPath "Manutencao_Preventiva_Log_$(Get-Date -Format 'yyyyMMdd_HHmmss').txt"
-Start-Transcript -Path $logFile -Append | Out-Null
+# 2. Inicia a gravação do log em uma subpasta 'Logs' junto ao script
+$baseDir = if ($PSScriptRoot) { $PSScriptRoot } else { "C:\Logs" }
+$logDir  = Join-Path -Path $baseDir -ChildPath "Logs"
 
-Write-Host "==========================================================" -ForegroundColor DarkCyan
-Write-Host "        INICIANDO MANUTENÇÃO PREVENTIVA E DIAGNÓSTICO     " -ForegroundColor Green
-Write-Host "==========================================================" -ForegroundColor DarkCyan
+if (-not (Test-Path -Path $logDir)) {
+    New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+}
+
+$logFile = Join-Path -Path $logDir -ChildPath "Manutencao_Preventiva_Log_$(Get-Date -Format 'yyyyMMdd_HHmmss').txt"
+$transcriptAtivo = $false
+
+try {
+    Start-Transcript -Path $logFile -Append -ErrorAction Stop | Out-Null
+    $transcriptAtivo = $true
+} catch {
+    Write-Warning "Não foi possível iniciar o log em '$logFile': $($_.Exception.Message)"
+}
 
 # 3. Inventário de hardware básico e identificação do usuário
 $hw   = Get-CimInstance -ClassName Win32_ComputerSystem
