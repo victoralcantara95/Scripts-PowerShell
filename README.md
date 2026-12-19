@@ -70,8 +70,6 @@ Manutencao_Preventiva_Log_AAAAMMDD_HHMMSS.txt
 
 🖼️ Exemplo de Execução
 
-(Espaço reservado para print da execução do script no terminal exibindo o inventário e o bloco de Resumo Final)
-
 <img width="2817" height="1944" alt="image" src="https://github.com/user-attachments/assets/ecfc52e4-d273-4c84-88ee-5cbad3668e3c" />
 
 
