@@ -70,7 +70,8 @@ Manutencao_Preventiva_Log_AAAAMMDD_HHMMSS.txt
 
 🖼️ Exemplo de Execução
 
-<img width="2817" height="1944" alt="image" src="https://github.com/user-attachments/assets/ecfc52e4-d273-4c84-88ee-5cbad3668e3c" />
+<img width="1866" height="1707" alt="image" src="https://github.com/user-attachments/assets/0ba2556c-2e29-4d2e-aee7-92cac3772617" />
+
 
 
 
