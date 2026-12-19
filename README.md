@@ -85,5 +85,3 @@ Manutencao_Preventiva_Log_AAAAMMDD_HHMMSS.txt
 👤 Autor
 
 Desenvolvido por Victor Alcantara
-
-🔗 LinkedIn | 💻 GitHub
